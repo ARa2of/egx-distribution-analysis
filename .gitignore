@@ -2,6 +2,7 @@ __pycache__/
 *.pyc
 *.pyo
 _*.py
+!tvDatafeed/__init__.py
 _verify*.py
 
 # Agent workspace / private files - never publish

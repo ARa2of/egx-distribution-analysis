@@ -29,8 +29,9 @@ jobs:
 
       - name: Install dependencies
         run: |
-          pip install requests setuptools websocket-client pandas numpy plotly
-          pip install git+https://github.com/rongardF/tvdatafeed.git
+          # tvDatafeed is vendored in ./tvDatafeed (upstream rongardF/tvdatafeed repo is gone)
+          pip install requests setuptools websocket-client pandas numpy plotly python-dateutil
+          python -c "import sys; sys.path.insert(0,'.'); from tvDatafeed import TvDatafeed, Interval; print('vendored tvDatafeed import OK')"
 
       - name: Run analysis
         run: python analyze.py
